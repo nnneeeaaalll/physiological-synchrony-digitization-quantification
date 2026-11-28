@@ -125,11 +125,27 @@ print(f"Night occluded: {occ_nite.mean():.1%} ({occ_nite.sum()}/{len(occ_nite)} 
 # Visualizing the crop boxes on the source image alongside the reconstructed traces (highlighting occluded columns in red) verifies that axis spines are excluded and shared peaks are faithfully recovered.
 
 # %%
-fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.4))
+
+# Load the Panel A image (update filename to match your local file)
+panel_a_img = Image.open("Temperature_Overview_Panel_A.png")
+
+# Initialize figure and 2x2 GridSpec
+# height_ratios adjusts the vertical space for Panel A vs. Panels B & C
+fig = plt.figure(figsize=(8.5, 5.2))
+gs = fig.add_gridspec(2, 2, height_ratios=[0.65, 1.0], hspace=0.45, wspace=0.25)
+
+# Top row: Panel A spanning both columns (automatically centered)
+ax_top = fig.add_subplot(gs[0, :])
+ax_top.imshow(panel_a_img)
+ax_top.axis("off")  # Hides ticks and border frame around the PNG
+
+# Bottom row: Panels B and C
+ax_b = fig.add_subplot(gs[1, 0])
+ax_c = fig.add_subplot(gs[1, 1])
 
 for ax, t_max, mal, fem, occ, title in [
-    (axes[0], 12.0, mal_day, fem_day, occ_day, "B. Day Reconstructed"),
-    (axes[1], 8.0, mal_nite, fem_nite, occ_nite, "C. Night Reconstructed"),
+    (ax_b, 12.0, mal_day, fem_day, occ_day, "B. Day Reconstructed"),
+    (ax_c, 8.0, mal_nite, fem_nite, occ_nite, "C. Night Reconstructed"),
 ]:
     t = np.linspace(0, t_max, len(mal))
     intervals = get_occlusion_intervals(t, occ)
@@ -138,8 +154,8 @@ for ax, t_max, mal, fem, occ, title in [
         ax.axvspan(t_start, t_end, color="crimson", alpha=0.10,
                    label="occluded span" if idx == 0 else None)
 
-    ax.plot(t, mal, color="#E67E22", alpha=0.85, lw=1.8, label="mal (reconstructed)")
-    ax.plot(t, fem, color="#444444", alpha=0.85, lw=1.8, label="fem (foreground)")
+    ax.plot(t, mal, color="#E67E22", alpha=0.85, lw=1.8, label="mal")
+    ax.plot(t, fem, color="#444444", alpha=0.85, lw=1.8, label="fem")
     ax.set_title(f"{title} (r = {np.corrcoef(mal, fem)[0,1]:.3f})", fontsize=10, fontweight="bold")
     ax.set_xlabel("Time (h)")
     ax.set_ylabel("Temp (Z-score)")
@@ -147,7 +163,8 @@ for ax, t_max, mal, fem, occ, title in [
     ax.set_xlim(0, t.max())
     ax.legend(fontsize=7.5, loc="upper right", ncol=2)
 
-plt.tight_layout()
+# Save and display (note: use fig.savefig instead of tight_layout with GridSpec)
+fig.savefig("figure1_combined.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # %% [markdown]
