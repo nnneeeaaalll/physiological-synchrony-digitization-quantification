@@ -137,16 +137,14 @@ for ax, t_max, mal, fem, occ, title in [
     for idx, (t_start, t_end) in enumerate(intervals):
         ax.axvspan(t_start, t_end, color="crimson", alpha=0.10,
                    label="occluded span" if idx == 0 else None)
-        ax.axvline(t_start, color="#1b9e77", linestyle="--", lw=1.0, alpha=0.85,
-                   label="occlusion start" if idx == 0 else None)
-        ax.axvline(t_end, color="#d95f02", linestyle=":", lw=1.1, alpha=0.85,
-                   label="occlusion end" if idx == 0 else None)
 
     ax.plot(t, mal, color="#E67E22", alpha=0.85, lw=1.8, label="mal (reconstructed)")
     ax.plot(t, fem, color="#444444", alpha=0.85, lw=1.8, label="fem (foreground)")
     ax.set_title(f"{title} (r = {np.corrcoef(mal, fem)[0,1]:.3f})", fontsize=10, fontweight="bold")
     ax.set_xlabel("Time (h)")
     ax.set_ylabel("Temp (Z-score)")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_xlim(0, t.max())
     ax.legend(fontsize=7.5, loc="upper right", ncol=2)
 
 plt.tight_layout()
