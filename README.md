@@ -11,7 +11,7 @@ An end-to-end, occlusion-aware pipeline for recovering overlapping physiological
 
 1. **Trace Digitization:** Separates overlapping traces from `source_traces_BC.png` using an occlusion-aware foreground prior and vertical trajectory tracking.
 2. **Preprocessing & Detrending:** Normalizes and detrends extracted time series prior to cross-correlation and coherence analysis.
-3. **Surrogate Significance Testing:** Evaluates empirical synchrony against an ensemble of FFT phase-randomized surrogates ($N = 1,000$), summarizing effect strength via normalized significance ratios ($\text{AS} = R / R_{99.9\%}$).
+3. **Surrogate Significance Testing:** Evaluates empirical synchrony against an ensemble of FFT phase-randomized surrogates (N = 1,000), summarizing effect strength via normalized significance ratios (AS = R / R<sub>99.9%</sub>).
 
 ## Background & Data Provenance
 This pipeline demonstrates the analysis workflow on a **figure-level replication** of physiological temperature traces from an unpublished study (`source_traces_BC.png`). Because the input here is a rasterized summary plot rather than raw sensor data, minor differences relative to the original raw-data metrics are expected due to pixel quantization and finite stroke thickness during overlapping intervals.
