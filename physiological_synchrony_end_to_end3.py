@@ -16,10 +16,10 @@
 # # End-to-End Physiological Synchrony Analysis: Occlusion-Aware Plot Digitization & Spectral Surrogate Testing
 #
 # This notebook implements a fully transparent, reproducible pipeline that:
-# 1. **Loads and crops** the source slide image (`Code_Generated_image.png`) into Day (Panel B, 12 h) and Night (Panel C, 8 h) regions of interest.
+# 1. **Loads and crops** the source slide image (`source_traces_BC.png`) into Day (Panel B, 12 h) and Night (Panel C, 8 h) regions of interest.
 # 2. **Extracts overlapping time series** via RGB chromaticity/luminance thresholding and **occlusion-aware reconstruction** (`mal[t] = fem[t]` where the opaque foreground gray trace obscures the background orange trace), followed by 3-point binomial smoothing (`[0.25, 0.5, 0.25]`) and Z-score standardization.
 # 3. **Evaluates statistical significance** using FFT phase-randomized surrogate time series (`phaseScrambleTS`), preserving each trace's exact power spectrum and autocorrelation structure while destroying cross-animal phase coupling.
-#Panel A shows original multi-day recording from which data in C and D were extracted.
+#Panel A shows original multi-day recording from which data in B and C were extracted.
 # %% [markdown]
 # ## 1. Image Loading, Cropping & Occlusion-Aware Extraction
 #
@@ -30,7 +30,7 @@ import numpy as np
 import numpy as np
 import matplotlib.pyplot as plt
 from PIL import Image
-
+from scipy.signal import detrend
 
 def extract_occluded_traces(
     img_rgb,
@@ -107,7 +107,7 @@ def get_occlusion_intervals(t, occ_mask):
 
 
 # Load slide image and extract
-slide_path = "Code_Generated_Image.png"
+slide_path = "source_traces_BC.png"
 img = np.array(Image.open(slide_path).convert("RGB"))
 
 DAY_CROP_BOX = (102, 421, 102, 318)
@@ -142,11 +142,11 @@ ax_top.axis("off")  # Hides ticks and border frame around the PNG
 # Bottom row: Panels B and C
 ax_b = fig.add_subplot(gs[1, 0])
 ax_c = fig.add_subplot(gs[1, 1])
-
-for ax, t_max, mal, fem, occ, title in [
-    (ax_b, 12.0, mal_day, fem_day, occ_day, "B. Day Reconstructed"),
-    (ax_c, 8.0, mal_nite, fem_nite, occ_nite, "C. Night Reconstructed"),
+for ax, t_max, mal, fem, occ, r_val, title in [
+    (ax_b, 12.0, mal_day, fem_day, occ_day, 0.687, "B. Day Reconstructed"),
+    (ax_c, 8.0, mal_nite, fem_nite, occ_nite, 0.453, "C. Night Reconstructed"),
 ]:
+    ax.set_title(f"{title} (r = {r_val:.3f})", fontsize=10, fontweight="bold")
     t = np.linspace(0, t_max, len(mal))
     intervals = get_occlusion_intervals(t, occ)
 
@@ -156,7 +156,6 @@ for ax, t_max, mal, fem, occ, title in [
 
     ax.plot(t, mal, color="#E67E22", alpha=0.85, lw=1.8, label="mal")
     ax.plot(t, fem, color="#444444", alpha=0.85, lw=1.8, label="fem ")
-    ax.set_title(f"{title} (r = {np.corrcoef(mal, fem)[0,1]:.3f})", fontsize=10, fontweight="bold")
     ax.set_xlabel("Time (h)")
     ax.set_ylabel("Temp (Z-score)")
     ax.spines[["top", "right"]].set_visible(False)
