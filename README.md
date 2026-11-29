@@ -2,9 +2,9 @@
 
 **[View the Live Rendered Quarto Report (HTML + Figures)](https://nnneeeaaalll.github.io/physiological-synchrony-digitization-quantification/)**
 
-| Recording Context (Panel A) | Digitized Windows (Panels B & C) |
-| :---: | :---: |
-| [![Full temperature recording overview showing windows B and C](Temperature_Overview_Panel_A.png)](https://nnneeeaaalll.github.io/physiological-synchrony-digitization-quantification/) | [![Source temperature traces for Day (B) and Night (C)](source_traces_BC.png)](https://nnneeeaaalll.github.io/physiological-synchrony-digitization-quantification/) |
+[![Full temperature recording overview showing windows B and C](Temperature_Overview_Panel_A.png)](https://nnneeeaaalll.github.io/physiological-synchrony-digitization-quantification/)
+
+[![Source temperature traces for Day (B) and Night (C)](source_traces_BC.png)](https://nnneeeaaalll.github.io/physiological-synchrony-digitization-quantification/)
 
 [![Day and night surrogate null distributions](figure1_panel_DE.png)](https://nnneeeaaalll.github.io/physiological-synchrony-digitization-quantification/)
 
