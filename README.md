@@ -21,8 +21,8 @@ This pipeline demonstrates the analysis workflow on a **figure-level replication
 * `figure1_panel_DE.png` — Output surrogate null histograms and observed synchrony metrics for Day (D) and Night (E) windows.
 * `source_traces_BC.png` — Source figure image used as input for reproducible trace extraction.
 * `physiological_synchrony_end_to_end3.py` — Updated standalone Python script.
-* `physiological_synchrony_end_to_end.qmd` — Primary Quarto source document combining narrative, extraction code, diagnostic plots, and surrogate testing.
-* `physiological_synchrony_end_to_end.ipynb` — Executed Jupyter Notebook with saved inline outputs.
+* `physiological_synchrony_end_to_end3.qmd` — Primary Quarto source document combining narrative, extraction code, diagnostic plots, and surrogate testing.
+* `physiological_synchrony_end_to_end3.ipynb` — Executed Jupyter Notebook with saved inline outputs.
 * `index.html` — Self-contained rendered HTML report served via GitHub Pages.
 
 ## Reproduction
